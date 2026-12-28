@@ -1,31 +1,14 @@
 # Architecture
 
-## Purpose
+`jfr-analyzer` is a small pipeline over the JDK only.
 
-`io.github.trysac:jfr-analyzer` is a small, dependency-free Java library: Reads Java Flight Recorder files and reports CPU hotspots, allocation sites, lock contention and garbage collection pauses in HTML
-
-## Shape
-
-```text
-caller code --> package io.github.trysac.jfr_analyzer (src/main/java)
-                    |
-                    +-- final classes with static, pure functions; no I/O, no global mutable state
-                    +-- package-private helpers (optional)
+```
+JfrFileSource / ListSource  ->  Event  ->  JfrAnalyzer  ->  Report  ->  text | HTML | JSON
 ```
 
-- **Public API**: every `public` class and member of the package. Package-private classes may
-  change without a major version.
-- **Errors**: invalid input throws an `IllegalArgumentException` subclass of the library (such as
-  `BlankInputException`) documented with `@throws`; null arguments throw `NullPointerException`.
-  The library never prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an `InputStream`, a `Reader` or a small
-  interface instead of opening resources, and record the choice in an ADR.
+- `EventSource` is the only input the analysis knows. `JfrFileSource` maps each `RecordedEvent` to the neutral `Event` record one at a time with `RecordingFile.readEvent`. Events of kinds other than the four analyzed are skipped. `ListSource` feeds fixed events to tests.
+- `JfrAnalyzer` keeps one capped group table per section (1,000 groups by default). Beyond the cap every new group is added to a single `other` row, so memory stays bounded by the group cap. GC pauses are stored up to 1,000,000 values for the nearest-rank percentiles.
+- `Report` is an immutable record that renders itself. HTML has no script and no network address and escapes every name. JSON is written by hand in a fixed key order, so identical input gives identical bytes.
+- `Main` is the command line. Every failure is a `JfrAnalyzerException` with a stable code, and the command exits with 2.
 
-## Quality contract
-
-`scripts/Check.java` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
-
-## Decisions
-
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+CPU hotspots are grouped by method with the line number dropped. Allocation sites keep the line.

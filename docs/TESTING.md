@@ -3,32 +3,22 @@
 ## Running
 
 ```sh
-mvn test                  # JUnit 5 and jqwik tests, with a JaCoCo report in target/site/jacoco/
-java scripts/Check.java   # every gate, as CI and the factory run it
+mvn test
 ```
 
-## Policy
+## Test files
 
-- Line coverage of the library (measured by JaCoCo) must stay at or above 80 %; the gate fails
-  below it.
-- Tests exercise the public API. They assert every observable effect: returned values, thrown
-  exceptions (`assertThrows`) and their messages.
-- Property tests (jqwik `@Property`) state invariants such as idempotence or round trips.
-- Each bug fix starts with a failing test that reproduces it.
-- Tests are deterministic: no network, no wall clock, no dependence on test order.
+All tests are in `src/test/java/io/github/trysac/jfr_analyzer/`.
 
-## Tiers
+- `AnalyzerTest`: exact figures for hotspots (self and total, recursion counted once per sample), unknown stacks, allocation weights, lock wait totals, nearest-rank GC percentiles, missing kinds shown as `not recorded`, unknown events ignored, the 1,000-group cap with the `other` row on 200,000 synthetic events, the `top` limit, invalid limits and input validation.
+- `AnalyzerPropertiesTest` (jqwik): the percentiles match a simple reference definition of nearest rank, and the JSON is identical for identical input.
+- `FileSourceTest`: a real recording made with `jdk.jfr.Recording` has `burnCpu` among the first three CPU hotspots; a text file, an empty file, a missing file and a null path are rejected with the expected codes.
+- `ReportTest`: HTML escaping and absence of script and network addresses, JSON key order and escaping, and the text sections.
+- `MainTest`: the command line called in process, including the output file, the JSON output, and the exit code 2 for bad arguments, a non-recording file, a missing file, an invalid path and an unwritable output.
+- `MainProcessTest`: starts the built program as a separate process on a recording made in the test, and checks exit code 0 and the created HTML file.
+- `Recordings`: a helper that makes real recordings with `jdk.jfr.Recording`, with a CPU-burning method and a monitor contention case.
 
-- Local tier (every gate run, coverage measured here): unit and property tests, plus conformance
-  on small fixtures kept in the repository.
-- CI tier: conformance that needs an external tool or a download. Tag the test class or method
-  with `@Tag("conformance")`; Surefire excludes the tag unless `scripts/Check.java` runs with
-  `FABRICA_CI=1`, while the lint gate always compiles it. The CI `conformance` job sets
-  `FABRICA_CI=1` and runs the full suite. Tools are installed by the optional
-  `ci/conformance-setup.sh` (bash, CI only; verify every download against a pinned SHA-256), and
-  tests skip cleanly (`Assumptions.assumeTrue`) when their tool is missing.
+## Conventions
 
-## Layout
-
-Tests live in `src/test/java/` in the library's package, one `*Test.java` class per area.
-Fixtures and golden files go in `src/test/resources/fixtures/`.
+- Tests use only the public API and the JDK. They make no network access.
+- Tests that need exact figures use `ListSource`; tests of real files use `JfrFileSource`.
