@@ -1,16 +1,15 @@
 # jfr-analyzer
 
-> Reads Java Flight Recorder files and reports CPU hotspots, allocation sites, lock contention and garbage collection pauses in HTML Maven artifact `io.github.trysac:jfr-analyzer`, Java package
-> `io.github.trysac.jfr_analyzer`, MIT licensed, Java >= 21, standard library only.
+> Reads Java Flight Recorder files and reports CPU hotspots, allocation sites, lock contention and garbage collection pauses as text, HTML or JSON. Maven artifact io.github.trysac:jfr-analyzer, Java package io.github.trysac.jfr_analyzer, MIT licensed, Java 21, JDK only.
 
 ## Docs
 
-- [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
-- [Architecture](docs/ARCHITECTURE.md): shape of the library and its public API
-- [Testing](docs/TESTING.md): how to run and extend the tests
+- [README](README.md): problem, install, usage example, public API, errors, limits
+- [Architecture](docs/ARCHITECTURE.md): shape of the library and its pipeline
+- [Testing](docs/TESTING.md): how to run the tests and what they cover
+- [Security](docs/SECURITY.md): threat model and limits
 
 ## Optional
 
-- [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history
+- [Stack](docs/STACK.md): tools used
+- [Project](docs/PROJECT.md): objective, scope and out of scope

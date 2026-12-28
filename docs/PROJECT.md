@@ -2,25 +2,25 @@
 
 ## Objective
 
-Reads Java Flight Recorder files and reports CPU hotspots, allocation sites, lock contention and garbage collection pauses in HTML
+A flight recording answers most performance questions, but reading it needs a desktop program and knowing where to look. jfr-analyzer reads Java Flight Recorder files and reports CPU hotspots, allocation sites, lock contention and garbage collection pauses as text, HTML or JSON, using only the JDK.
 
 ## Scope
 
-- In scope: the public API documented in [README.md](../README.md), documented and tested.
-- Out of scope: anything that needs dependencies or I/O without an accepted ADR.
+- In scope: reading recordings with `jdk.jfr`; the four event kinds `jdk.ExecutionSample`, `jdk.ObjectAllocationSample`, `jdk.JavaMonitorEnter` and `jdk.GarbageCollection`; the `EventSource` input interface; the `Report` text, HTML and JSON renderings; the `jfr-analyzer` command line.
+- Out of scope: live connection to a running process, flame graphs, comparing recordings, and native memory.
 
 ## Timeline
 
-| Date | Event |
-|---|---|
+| Date | Event                                                 |
+| ---- | ----------------------------------------------------- |
 | 2026 | Repository created from the factory utility template. |
 
 ## Effort metrics
 
 Measured values only; a value that has not been measured stays "pending measurement".
 
-| Metric | Value |
-|---|---|
-| Tokens (input / output) | pending measurement |
-| Hours (human) | pending measurement |
-| Cost (USD) | pending measurement |
+| Metric                  | Value               |
+| ----------------------- | ------------------- |
+| Tokens (input / output) | 269353 / 68781      |
+| Hours (human)           | pending measurement |
+| Cost (USD)              | 0.5056              |

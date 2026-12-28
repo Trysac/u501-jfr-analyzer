@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added a JFR analyzer: CPU hotspots, allocation sites, lock contention and GC pauses from `.jfr` files as text, HTML or JSON, with a `Main` command line.
 - Initial project structure from the factory utility template.
