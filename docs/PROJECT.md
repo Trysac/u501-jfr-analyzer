@@ -6,7 +6,7 @@ A flight recording answers most performance questions, but reading it needs a de
 
 ## Scope
 
-- In scope: reading recordings with `jdk.jfr`; the four event kinds `jdk.ExecutionSample`, `jdk.ObjectAllocationSample`, `jdk.JavaMonitorEnter` and `jdk.GarbageCollection`; the `EventSource` input interface; the `Report` text, HTML and JSON renderings; the `jfr-analyzer` command line.
+- In scope: reading recordings with `jdk.jfr`; the four event kinds `jdk.ExecutionSample`, `jdk.ObjectAllocationSample`, `jdk.JavaMonitorEnter` and `jdk.GarbageCollection`; the `EventSource` input interface; the `Report` text, HTML and JSON renderings; the command line (`java -cp target/classes io.github.trysac.jfr_analyzer.Main`; no installed launcher).
 - Out of scope: live connection to a running process, flame graphs, comparing recordings, and native memory.
 
 ## Timeline

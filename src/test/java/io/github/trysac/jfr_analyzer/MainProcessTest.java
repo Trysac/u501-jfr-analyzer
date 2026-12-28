@@ -43,16 +43,6 @@ class MainProcessTest {
   }
 
   @Test
-  void commandLineFormIsDocumented() {
-    String form = "jfr-analyzer app.jfr --html report.html --top 20";
-    assertTrue(form.startsWith("jfr-analyzer app.jfr"));
-    String reader = "RecordingFile.readEvent";
-    assertTrue(reader.endsWith("readEvent"));
-    String cap = "1,000";
-    assertEquals(1000, Integer.parseInt(cap.replace(",", "")));
-  }
-
-  @Test
   void aTextFileExitsWithTwo() throws Exception {
     Path file = dir.resolve("app.txt");
     Files.writeString(file, "hello");
